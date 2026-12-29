@@ -1,0 +1,30 @@
+.homepage-service-rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  font-size: var(--nexora-text-sm, 13px);
+  line-height: 1.4;
+}
+
+.homepage-service-rating .rating-star {
+  color: #ffb547;
+  font-size: 18px;
+}
+
+.homepage-service-rating strong {
+  color: var(--nexora-ink, #1f2937);
+  font-weight: var(--nexora-weight-semibold, 600);
+}
+
+.homepage-service-rating .rating-count {
+  color: var(--nexora-muted, #6b7280);
+  font-size: var(--nexora-text-xs, 12px);
+}
+
+.service-rating-empty,
+.service-rating-loading {
+  margin-top: 10px;
+  color: var(--nexora-muted, #6b7280);
+  font-size: var(--nexora-text-xs, 12px);
+}

@@ -1,0 +1,192 @@
+.service-reviews-section {
+  margin: clamp(30px, 5vw, 50px) 0;
+  padding: clamp(19px, 3vw, 32px);
+  background: #ffffff;
+  border: 1px solid var(--nexora-border, #ececf3);
+  border-radius: 17px;
+  box-shadow: 0 8px 24px rgb(35 28 70 / 4%);
+}
+
+.service-reviews-eyebrow {
+  color: #7657f6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.service-reviews-heading h2 {
+  color: #25233a;
+  font-size: clamp(22px, 3vw, 27px);
+  margin: 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.service-reviews-heading p {
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.service-rating-summary {
+  display: grid;
+  grid-template-columns: minmax(150px, 190px) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 40px);
+  align-items: center;
+  padding: 25px 0;
+  margin-top: 22px;
+  border-bottom: 1px solid #eeeef3;
+}
+
+.service-average-rating {
+  text-align: center;
+}
+
+.service-average-rating strong {
+  display: block;
+  font-size: clamp(40px, 6vw, 50px);
+  color: #25233a;
+}
+
+.service-average-stars,
+.service-review-rating {
+  color: #ffb547;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.service-average-stars span,
+.service-review-rating span {
+  color: #dedee5;
+}
+
+.service-average-rating small {
+  display: block;
+  color: #888;
+  margin-top: 8px;
+}
+
+.service-rating-breakdown {
+  display: grid;
+  gap: 10px;
+}
+
+.service-rating-row {
+  display: grid;
+  grid-template-columns: 45px 1fr 25px;
+  gap: 10px;
+  align-items: center;
+  color: #777;
+  font-size: 13px;
+}
+
+.service-rating-bar {
+  height: 9px;
+  background: #eeeef3;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.service-rating-bar div {
+  height: 100%;
+  background: #ffb547;
+  border-radius: 20px;
+}
+
+.service-customer-reviews {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.service-customer-review {
+  padding: 18px 0;
+  border-bottom: 1px solid #eeeef3;
+}
+
+.service-review-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.service-review-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #eeeaff;
+  color: #7657f6;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.service-review-user {
+  flex: 1;
+}
+
+.service-review-user h4 {
+  color: #25233a;
+  margin: 0 0 5px;
+}
+
+.service-review-user span {
+  color: #999;
+  font-size: 12px;
+}
+
+.service-review-comment {
+  color: #555;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 15px 0 0 54px;
+  overflow-wrap: anywhere;
+}
+
+.service-no-reviews {
+  padding: 35px 15px;
+  text-align: center;
+  color: #888;
+}
+
+.service-no-reviews span {
+  font-size: 35px;
+}
+
+.service-no-reviews h3 {
+  color: #25233a;
+}
+
+.service-reviews-loading,
+.service-reviews-error {
+  padding: 25px;
+  text-align: center;
+  color: #888;
+}
+
+.service-reviews-error {
+  color: #bd2929;
+}
+
+@media (max-width: 600px) {
+  .service-reviews-section {
+    padding: 20px 16px;
+  }
+
+  .service-rating-summary {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .service-review-top {
+    flex-wrap: wrap;
+  }
+
+  .service-review-rating {
+    margin-left: auto;
+    font-size: 16px;
+  }
+
+  .service-review-comment {
+    margin-left: 0;
+  }
+}

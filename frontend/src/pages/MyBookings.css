@@ -1,0 +1,570 @@
+
+/* =========================================
+   MY BOOKINGS - RESCHEDULE BUTTON
+========================================= */
+
+.booking-reschedule-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid #7657f6;
+  border-radius: 9px;
+  background: #f3f0ff;
+  color: #7657f6;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.booking-reschedule-btn:hover:not(:disabled) {
+  background: #7657f6;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.booking-reschedule-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   BOOKING HISTORY
+========================================= */
+
+.booking-history-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: #7657f6;
+  font-size: 13px;
+}
+
+/* =========================================
+   BOOKING MESSAGES
+========================================= */
+
+.booking-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  margin: 18px 0;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.booking-error {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.booking-success {
+  background: #eaf8ef;
+  color: #208447;
+}
+
+/* =========================================
+   BOOKING STATUS BADGES
+========================================= */
+
+.booking-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.booking-status.confirmed {
+  background: #eaf8ef;
+  color: #208447;
+}
+
+.booking-status.in-progress {
+  background: #e8f2ff;
+  color: #2563eb;
+}
+
+.booking-status.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.booking-status.cancelled {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+/* =========================================
+   RESCHEDULE MODAL
+========================================= */
+
+.reschedule-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 18, 35, 0.58);
+  backdrop-filter: blur(5px);
+}
+
+.reschedule-modal {
+  width: 100%;
+  max-width: 490px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(20px, 4vw, 30px);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.reschedule-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.reschedule-modal-header h2 {
+  margin: 8px 0;
+  color: #242136;
+  font-size: 24px;
+}
+
+.reschedule-modal-header p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.reschedule-close-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 9px;
+  background: #f3f1fa;
+  color: #555;
+  cursor: pointer;
+}
+
+.current-booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+  margin-bottom: 22px;
+  border: 1px solid #e9e3ff;
+  border-radius: 11px;
+  background: #f8f6ff;
+}
+
+.current-booking-info span {
+  color: #777;
+  font-size: 12px;
+}
+
+.current-booking-info strong {
+  color: #7657f6;
+  font-size: 14px;
+}
+
+.reschedule-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reschedule-modal form label {
+  color: #343044;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.reschedule-modal form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 13px;
+  border: 1px solid #e3e0ec;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+.reschedule-modal form input:focus {
+  border-color: #7657f6;
+  box-shadow: 0 0 0 3px rgba(118, 87, 246, 0.1);
+}
+
+.reschedule-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 5px 0 10px;
+}
+
+.reschedule-slots button {
+  padding: 12px;
+  border: 1px solid #e5e2ef;
+  border-radius: 9px;
+  background: #fff;
+  color: #514d61;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.reschedule-slots button:hover,
+.reschedule-slots button.selected {
+  border-color: #7657f6;
+  background: #f3f0ff;
+  color: #7657f6;
+  font-weight: 600;
+}
+
+.reschedule-hint,
+.reschedule-no-slots {
+  padding: 12px;
+  border-radius: 9px;
+  background: #f7f6fa;
+  color: #777;
+  font-size: 13px;
+}
+
+.reschedule-no-slots {
+  background: #fff3f0;
+  color: #c34b35;
+}
+
+.reschedule-form-error {
+  color: #c62828;
+  font-size: 13px;
+}
+
+.reschedule-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+  margin-top: 14px;
+}
+
+.reschedule-cancel-btn,
+.reschedule-submit-btn {
+  min-height: 42px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reschedule-cancel-btn {
+  border: 1px solid #e4e1eb;
+  background: #fff;
+  color: #555;
+}
+
+.reschedule-submit-btn {
+  border: 1px solid #7657f6;
+  background: #7657f6;
+  color: #fff;
+}
+
+.reschedule-submit-btn:disabled,
+.reschedule-cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   BOOKING ACTIVITY TIMELINE
+========================================= */
+
+.booking-timeline-section {
+  margin-top: 22px;
+  border-top: 1px solid #eeedf5;
+  padding-top: 16px;
+}
+
+.booking-timeline-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid #eeedf5;
+  border-radius: 12px;
+  background: #faf9ff;
+  color: #343149;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.booking-timeline-toggle:hover {
+  border-color: #7657f6;
+  background: #f4f1ff;
+}
+
+.booking-timeline-toggle > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.booking-timeline-count {
+  min-width: 23px;
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eeeaff;
+  color: #7657f6;
+  font-size: 11px;
+}
+
+.booking-timeline-wrapper {
+  padding: 18px 12px 4px;
+  animation: timelineReveal 0.25s ease;
+}
+
+@keyframes timelineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   ASSIGNED SERVICE PROVIDER
+========================================= */
+
+.assigned-provider-section {
+  margin-top: 20px;
+}
+
+.provider-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.provider-section-tag {
+  color: #7657f6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.provider-card-heading h3 {
+  margin: 5px 0 0;
+  color: #29263b;
+  font-size: 17px;
+}
+
+.provider-assigned-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #eaf8ef;
+  color: #208447;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.assigned-provider-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 18px;
+  border: 1px solid #e8e2ff;
+  border-radius: 13px;
+  background: #faf9ff;
+}
+
+.provider-avatar {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eeeaff;
+  color: #7657f6;
+}
+
+.provider-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.provider-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.provider-info h4 {
+  margin: 0 0 4px;
+  color: #29263b;
+  font-size: 16px;
+}
+
+.provider-id {
+  margin: 0 0 12px;
+  color: #888399;
+  font-size: 12px;
+}
+
+.provider-details-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.provider-details-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #625e72;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.provider-details-list svg {
+  color: #7657f6;
+}
+
+.provider-specializations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.provider-specializations span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #eeeaff;
+  color: #7657f6;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.provider-pending {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px dashed #d8d0fa;
+  border-radius: 11px;
+  background: #faf9ff;
+  color: #7657f6;
+}
+
+.provider-pending strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.provider-pending p {
+  margin: 0;
+  color: #777386;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 520px) {
+  .reschedule-modal {
+    padding: 20px;
+  }
+
+  .reschedule-modal-header h2 {
+    font-size: 20px;
+  }
+
+  .reschedule-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .reschedule-modal-actions button {
+    width: 100%;
+  }
+
+  .assigned-provider-card {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .provider-avatar {
+    width: 45px;
+    height: 45px;
+  }
+
+  .provider-details-list {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .booking-status {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .provider-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .booking-timeline-wrapper {
+    padding: 14px 5px 4px;
+  }
+}
+
+.booking-reschedule-btn:focus-visible,
+.reschedule-modal button:focus-visible,
+.reschedule-modal input:focus-visible,
+.booking-timeline-toggle:focus-visible {
+  outline: 3px solid rgb(118 87 246 / 28%);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-reschedule-btn,
+  .booking-timeline-toggle,
+  .reschedule-slots button {
+    transition: none;
+  }
+}
