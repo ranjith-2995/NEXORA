@@ -1,4 +1,4 @@
-# NEXORA
+# NEXORA -- Full-Stack Service Booking And Management Platform
 
 A full-stack service booking and management platform that connects
 customers, service providers, and administrators in one place.
